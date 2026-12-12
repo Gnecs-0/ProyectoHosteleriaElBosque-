@@ -9,12 +9,12 @@ public abstract class Habitacion implements Calculable{
     protected double precio_habitacion;
     protected LocalDate fecha_ingreso;
     protected int cant_noches;
-    protected EstadoHabitacion estado_habitacion;
+    protected String estado_habitacion;
 
     public Habitacion() {
     }
 
-    public Habitacion(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, EstadoHabitacion estado_habitacion) {
+    public Habitacion(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, String estado_habitacion) {
         setCodigo_habitacion(codigo_habitacion);
         setPiso(piso);
         setCapacidad_personas(capacidad_personas);
@@ -101,13 +101,17 @@ public abstract class Habitacion implements Calculable{
         this.cant_noches = cant_noches;
     }
 
-    public EstadoHabitacion getEstado_habitacion() {
+    public String getEstado_habitacion() {
         return estado_habitacion;
     }
 
-    public void setEstado_habitacion(EstadoHabitacion estado_habitacion) {
-        if (estado_habitacion == null) {
-            throw new IllegalArgumentException("El estado de la habitación no puede ser nulo.");
+    public void setEstado_habitacion(String estado_habitacion) {
+        if (estado_habitacion==null ||
+            !estado_habitacion.equalsIgnoreCase("Disponible") &&
+            !estado_habitacion.equalsIgnoreCase("No disponible") &&
+            !estado_habitacion.equalsIgnoreCase("En limpieza")){
+            throw new IllegalArgumentException("El estado de la habitacion solo puede ser Disponible, No disponible, En limpieza");
+
         }
         this.estado_habitacion = estado_habitacion;
     }

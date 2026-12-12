@@ -4,15 +4,15 @@ import java.time.LocalDate;
 
 public class Suite extends  Habitacion{
     private double metros_cuadrados;
-    private NivelEquipamientoBasico nivel_Equipamiento;
+    private boolean esPremium;
 
     public Suite() {
     }
 
-    public Suite(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, EstadoHabitacion estado_habitacion, double metros_cuadrados, NivelEquipamientoBasico nivel_Equipamiento) {
+    public Suite(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, String estado_habitacion, double metros_cuadrados, boolean esPremium) {
         super(codigo_habitacion, piso, capacidad_personas, precio_habitacion, fecha_ingreso, cant_noches, estado_habitacion);
         setMetros_cuadrados(metros_cuadrados);
-        setNivel_Equipamiento(nivel_Equipamiento);
+        setEsPremium(esPremium);
     }
 
     public double getMetros_cuadrados() {
@@ -26,31 +26,29 @@ public class Suite extends  Habitacion{
         this.metros_cuadrados = metros_cuadrados;
     }
 
-    public NivelEquipamientoBasico getNivel_Equipamiento() {
-        return nivel_Equipamiento;
+    public boolean isEsPremium() {
+        return esPremium;
     }
 
-    public void setNivel_Equipamiento(NivelEquipamientoBasico nivel_Equipamiento) {
-        if (nivel_Equipamiento == null) {
-            throw new IllegalArgumentException("El nivel de equipamiento no puede ser nulo.");
-        }
-        this.nivel_Equipamiento = nivel_Equipamiento;
+    public void setEsPremium(boolean esPremium) {
+        this.esPremium = esPremium;
     }
 
     @Override
     public String toString() {
         return super.toString() + " Suite{" +
                 "metros_cuadrados=" + metros_cuadrados +
-                ", nivel_Equipamiento=" + nivel_Equipamiento +
+                ", esPremium=" + esPremium +
                 '}';
     }
 
     @Override
     public double calcularPrecioFinal() {
         double totalBase = super.precio_habitacion*super.cant_noches;
-        if (this.nivel_Equipamiento == NivelEquipamientoBasico.PREMIUM){
+        if (this.esPremium){
             return totalBase + (18000*super.cant_noches);
+        }else {
+            return totalBase;
         }
-        return totalBase;
     }
 }

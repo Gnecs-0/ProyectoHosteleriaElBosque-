@@ -4,12 +4,12 @@ import java.time.LocalDate;
 
 public class Estandar extends Habitacion{
     private int cantidad_camas;
-    private TipoClimatizacion tipo_Climatizacion;
+    private String tipo_Climatizacion;
 
     public Estandar() {
     }
 
-    public Estandar(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, EstadoHabitacion estado_habitacion, int cantidad_camas, TipoClimatizacion tipo_Climatizacion) {
+    public Estandar(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, String estado_habitacion, int cantidad_camas, String tipo_Climatizacion) {
         super(codigo_habitacion, piso, capacidad_personas, precio_habitacion, fecha_ingreso, cant_noches, estado_habitacion);
         setCantidad_camas(cantidad_camas);
         setTipo_Climatizacion(tipo_Climatizacion);
@@ -26,13 +26,16 @@ public class Estandar extends Habitacion{
         this.cantidad_camas = cantidad_camas;
     }
 
-    public TipoClimatizacion getTipo_Climatizacion() {
+    public String getTipo_Climatizacion() {
         return tipo_Climatizacion;
     }
 
-    public void setTipo_Climatizacion(TipoClimatizacion tipo_Climatizacion) {
-        if (tipo_Climatizacion == null) {
-            throw new IllegalArgumentException("El tipo de climatización no puede ser nulo.");
+    public void setTipo_Climatizacion(String tipo_Climatizacion) {
+        if (tipo_Climatizacion==null ||
+            !tipo_Climatizacion.equalsIgnoreCase("ventilador") &&
+            !tipo_Climatizacion.equalsIgnoreCase("aire acondicionado") &&
+            !tipo_Climatizacion.equalsIgnoreCase("calefaccion")){
+            throw new IllegalArgumentException("El tipo de climatizacion debe ser uno de los siguientes: ventilador, aire acondicionado o calefacción");
         }
         this.tipo_Climatizacion = tipo_Climatizacion;
     }
@@ -48,10 +51,10 @@ public class Estandar extends Habitacion{
     @Override
     public double calcularPrecioFinal() {
         double totalBase = super.precio_habitacion*super.cant_noches;
-        if (this.tipo_Climatizacion == TipoClimatizacion.AIRE_ACONDICIONADO){
+        if (this.tipo_Climatizacion.equalsIgnoreCase("aire acondicionado")){
             return totalBase + (8000*super.cant_noches);
         }
-        if (this.tipo_Climatizacion == TipoClimatizacion.VENTILADOR){
+        if (this.tipo_Climatizacion.equalsIgnoreCase("ventilador")){
             return totalBase - (5000*super.cant_noches);
         }
         return totalBase;
