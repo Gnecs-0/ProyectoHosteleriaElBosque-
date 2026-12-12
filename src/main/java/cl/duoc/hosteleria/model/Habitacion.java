@@ -2,25 +2,25 @@ package cl.duoc.hosteleria.model;
 
 import java.time.LocalDate;
 
-public abstract class Habitacion {
+public abstract class Habitacion implements Calculable{
     protected String codigo_habitacion;
     protected int piso;
     protected int capacidad_personas;
     protected double precio_habitacion;
     protected LocalDate fecha_ingreso;
-    protected LocalDate fecha_salida;
-    protected boolean estado_habitacion;
+    protected int cant_noches;
+    protected EstadoHabitacion estado_habitacion;
 
     public Habitacion() {
     }
 
-    public Habitacion(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, LocalDate fecha_salida, boolean estado_habitacion) {
+    public Habitacion(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, EstadoHabitacion estado_habitacion) {
         setCodigo_habitacion(codigo_habitacion);
         setPiso(piso);
         setCapacidad_personas(capacidad_personas);
         setPrecio_habitacion(precio_habitacion);
         setFecha_ingreso(fecha_ingreso);
-        setFecha_salida(fecha_salida);
+        setCant_noches(cant_noches);
         setEstado_habitacion(estado_habitacion);
     }
 
@@ -29,13 +29,17 @@ public abstract class Habitacion {
     }
 
     public void setCodigo_habitacion(String codigo_habitacion) {
-        if (codigo_habitacion.trim().length()!= 4){
-            throw new IllegalArgumentException("El código debe contener 4 digitos ");
+        if (codigo_habitacion == null) {
+            throw new IllegalArgumentException("El código de habitación no puede ser nulo.");
         }
-        if (!Character.isLetter(codigo_habitacion.charAt(0))) {
+        String codigoLimpio = codigo_habitacion.trim();
+        if (codigoLimpio.length() != 4) {
+            throw new IllegalArgumentException("El código debe contener 4 caracteres.");
+        }
+        if (!Character.isLetter(codigoLimpio.charAt(0))) {
             throw new IllegalArgumentException("El primer carácter del código debe ser una letra.");
         }
-        this.codigo_habitacion = codigo_habitacion;
+        this.codigo_habitacion = codigoLimpio;
     }
 
     public int getPiso() {
@@ -43,8 +47,8 @@ public abstract class Habitacion {
     }
 
     public void setPiso(int piso) {
-        if (piso<1 || piso>10){
-            throw new IllegalArgumentException("El piso ingresado debe estar dentro del rango(1-10)");
+        if (piso < 1 || piso > 10) {
+            throw new IllegalArgumentException("El piso ingresado debe estar dentro del rango (1-10).");
         }
         this.piso = piso;
     }
@@ -54,8 +58,8 @@ public abstract class Habitacion {
     }
 
     public void setCapacidad_personas(int capacidad_personas) {
-        if (capacidad_personas<1 || capacidad_personas>8){
-            throw new IllegalArgumentException("La cantidad de personas ingresas debe estar entre 1 y 8");
+        if (capacidad_personas < 1 || capacidad_personas > 8) {
+            throw new IllegalArgumentException("La cantidad de personas ingresada debe estar entre 1 y 8.");
         }
         this.capacidad_personas = capacidad_personas;
     }
@@ -65,8 +69,8 @@ public abstract class Habitacion {
     }
 
     public void setPrecio_habitacion(double precio_habitacion) {
-        if (precio_habitacion<0){
-            throw new IllegalArgumentException("El precio debe ser mayor a 0");
+        if (precio_habitacion <= 0) {
+            throw new IllegalArgumentException("El precio debe ser mayor a $0.");
         }
         this.precio_habitacion = precio_habitacion;
     }
@@ -76,28 +80,35 @@ public abstract class Habitacion {
     }
 
     public void setFecha_ingreso(LocalDate fecha_ingreso) {
+        if (fecha_ingreso == null) {
+            throw new IllegalArgumentException("La fecha de ingreso no puede ser nula.");
+        }
+        //isBefore() evita que el usuario ingrese alguna fecha anterior al dia en que esta.
         if (fecha_ingreso.isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de ingreso no puede ser anterior a la fecha actual.");
         }
         this.fecha_ingreso = fecha_ingreso;
     }
 
-    public LocalDate getFecha_salida() {
-        return fecha_salida;
+    public int getCant_noches() {
+        return cant_noches;
     }
 
-    public void setFecha_salida(LocalDate fecha_salida) {
-        if (fecha_salida.isAfter(this.fecha_ingreso)){
-            throw new IllegalArgumentException("La fecha de salida debe ser posterior a la fecha de ingreso.");
+    public void setCant_noches(int cant_noches) {
+        if (cant_noches<=0){
+            throw new IllegalArgumentException("La cantidad de noches ingresadas debe ser mayor a 0");
         }
-        this.fecha_salida = fecha_salida;
+        this.cant_noches = cant_noches;
     }
 
-    public boolean isEstado_habitacion() {
+    public EstadoHabitacion getEstado_habitacion() {
         return estado_habitacion;
     }
 
-    public void setEstado_habitacion(boolean estado_habitacion) {
+    public void setEstado_habitacion(EstadoHabitacion estado_habitacion) {
+        if (estado_habitacion == null) {
+            throw new IllegalArgumentException("El estado de la habitación no puede ser nulo.");
+        }
         this.estado_habitacion = estado_habitacion;
     }
 
@@ -111,7 +122,7 @@ public abstract class Habitacion {
                 ", capacidad_personas=" + capacidad_personas +
                 ", precio_habitacion=" + precio_habitacion +
                 ", fecha_ingreso=" + fecha_ingreso +
-                ", fecha_salida=" + fecha_salida +
+                ", cant_noches=" + cant_noches +
                 ", estado_habitacion=" + estado_habitacion +
                 '}';
     }
