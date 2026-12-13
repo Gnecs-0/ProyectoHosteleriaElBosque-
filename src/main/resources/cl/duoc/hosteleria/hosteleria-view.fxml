@@ -42,16 +42,16 @@
             <Label fx:id="labelTipoHabitacion" layoutX="29.0" layoutY="531.0" text="Tipo de habitacion:" />
             <ComboBox fx:id="comboboxTipoHabitacion" layoutX="161.0" layoutY="527.0" prefWidth="173.0" />
             <Line fx:id="lineLinea2" endX="212.0" layoutX="124.0" layoutY="562.0" startX="-99.0" stroke="#3f9724" />
-            <Label fx:id="labelCantidadCamas" disable="true" layoutX="29.0" layoutY="577.0" text="Cantidad camas:" />
-            <TextField fx:id="textfieldCantidadCamas" disable="true" layoutX="161.0" layoutY="573.0" prefWidth="173.0" />
-            <ComboBox fx:id="comboboxTipoClimatizacion" disable="true" layoutX="161.0" layoutY="604.0" prefWidth="173.0" />
-            <Label fx:id="labelTipoClimatizacion" disable="true" layoutX="29.0" layoutY="608.0" text="Tipo climatizacion:" />
+            <Label fx:id="labelCantidadCamas" layoutX="29.0" layoutY="577.0" text="Cantidad camas:" />
+            <TextField fx:id="textfieldCantidadCamas" layoutX="161.0" layoutY="573.0" prefWidth="173.0" />
+            <ComboBox fx:id="comboboxTipoClimatizacion" layoutX="161.0" layoutY="604.0" prefWidth="173.0" />
+            <Label fx:id="labelTipoClimatizacion" layoutX="29.0" layoutY="608.0" text="Tipo climatizacion:" />
             <Line fx:id="lineLinea11" endX="212.0" layoutX="124.0" layoutY="641.0" startX="-99.0" stroke="#3f9724" />
-            <Label fx:id="labelMetrosCuadrados" disable="true" layoutX="29.0" layoutY="656.0" text="Metros cuadrados:" />
-            <Label fx:id="labelEquipamientoPremium" disable="true" layoutX="29.0" layoutY="686.0" text="Equipamiento premium" />
-            <TextField fx:id="textfieldMetrosCuadrados" disable="true" layoutX="162.0" layoutY="652.0" prefWidth="173.0" />
-            <CheckBox fx:id="checkboxPemium" disable="true" layoutX="161.0" layoutY="686.0" mnemonicParsing="false" text="Si" />
-            <TableView layoutX="359.0" layoutY="167.0" prefHeight="572.0" prefWidth="1530.0" style="-fx-background-radius: 12;">
+            <Label fx:id="labelMetrosCuadrados" layoutX="29.0" layoutY="656.0" text="Metros cuadrados:" />
+            <Label fx:id="labelEquipamientoPremium" layoutX="29.0" layoutY="686.0" text="Equipamiento premium" />
+            <TextField fx:id="textfieldMetrosCuadrados" layoutX="162.0" layoutY="652.0" prefWidth="173.0" />
+            <CheckBox fx:id="checkboxPemium" layoutX="161.0" layoutY="686.0" mnemonicParsing="false" text="Si" />
+            <TableView fx:id="tableviewHabitacion" layoutX="359.0" layoutY="167.0" prefHeight="572.0" prefWidth="1530.0" style="-fx-background-radius: 12;">
               <columns>
                 <TableColumn fx:id="tablecolumnRut" prefWidth="100.0" text="RUT" />
                 <TableColumn fx:id="tablecolumnNombreCliente" prefWidth="99.0" text="Nombre Cliente" />
@@ -66,7 +66,7 @@
                   <TableColumn fx:id="tablecolumnCantidadNoches" prefWidth="110.0" text="Cantidad noches" />
                   <TableColumn fx:id="tablecolumnEstadoHabitacion" prefWidth="75.0" text="Estado" />
                   <TableColumn fx:id="tablecolumnTipoHabitacion" prefWidth="104.0" text="Tipo Habitacion" />
-                  <TableColumn fx:id="tablecolumnCantidadPersonas" prefWidth="98.0" text="Cantidad camas" />
+                  <TableColumn fx:id="tablecolumnCantidadCamas" prefWidth="98.0" text="Cantidad camas" />
                   <TableColumn fx:id="tablecolumnTipoClimatiacion" prefWidth="117.0" text="Tipo climatización" />
                   <TableColumn fx:id="tablecolumnMetrosM2" prefWidth="91.0" text="Metros (m2)" />
                   <TableColumn fx:id="tablecolumnPremium" prefWidth="77.0" text="Premium" />
@@ -82,11 +82,4 @@
          </children>
       </Pane>
    </left>
-   <center>
-      <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-radius: 12;" BorderPane.alignment="CENTER">
-         <children>
-            <Button fx:id="ButtonBuscarHabitacion" layoutX="49.0" layoutY="135.0" mnemonicParsing="false" onAction="#buscarHabitacion" prefHeight="25.0" prefWidth="90.0" style="-fx-background-color: linear-gradient(to right, #228B22, #006400); -fx-background-radius: 12;" text="Buscar" textFill="WHITE" />
-            <Button fx:id="ButtonListarHabitaciones" layoutX="146.0" layoutY="135.0" mnemonicParsing="false" onAction="#listarHabitaciones" prefHeight="25.0" prefWidth="132.0" style="-fx-background-color: linear-gradient(to right, #228B22, #006400); -fx-background-radius: 12;" text="Listar Habitaciones" textFill="WHITE" />
-         </children></Pane>
-   </center>
 </BorderPane>
