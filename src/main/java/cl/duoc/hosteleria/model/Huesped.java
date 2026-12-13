@@ -1,36 +1,36 @@
 package cl.duoc.hosteleria.model;
 
 public class Huesped {
-    private String rut_cliente;
+    private String rut_huesped;
     private String nombre_Cliente;
-    private String p_apellido_cliente;
-    private String s_apellido_cliente;
+    private String p_apellido_huesped;
+    private String s_apellido_huesped;
     private int telefono;
 
     public Huesped() {
     }
 
     public Huesped(String rut_cliente, String nombre_Cliente, String p_apellido_cliente, String s_apellido_cliente, int telefono) {
-        setRut_cliente(rut_cliente);
+        setRut_huesped(rut_cliente);
         setNombre_Cliente(nombre_Cliente);
-        setP_apellido_cliente(p_apellido_cliente);
-        setS_apellido_cliente(s_apellido_cliente);
+        setP_apellido_huesped(p_apellido_cliente);
+        setS_apellido_huesped(s_apellido_cliente);
         setTelefono(telefono);
     }
 
-    public String getRut_cliente() {
-        return rut_cliente;
+    public String getRut_huesped() {
+        return rut_huesped;
     }
 
-    public void setRut_cliente(String rut_cliente) {
-        if (rut_cliente == null || rut_cliente.isBlank()) {
+    public void setRut_huesped(String rut_huesped) {
+        if (rut_huesped == null || rut_huesped.isBlank()) {
             throw new IllegalArgumentException("El rut no puede estar vacío");
         }
-        String rutLimpio = rut_cliente.trim();
+        String rutLimpio = rut_huesped.trim();
         if (!rutLimpio.matches("^\\d{7,8}-[\\dkK]$")) {
             throw new IllegalArgumentException("El RUT debe tener formato XXXXXXXX-X o XXXXXXX-X (sin puntos y con guion).");
         }
-        this.rut_cliente = rutLimpio.toUpperCase();
+        this.rut_huesped = rutLimpio.toUpperCase();
     }
 
     public String getNombre_Cliente() {
@@ -44,26 +44,26 @@ public class Huesped {
         this.nombre_Cliente = nombre_Cliente.trim();
     }
 
-    public String getP_apellido_cliente() {
-        return p_apellido_cliente;
+    public String getP_apellido_huesped() {
+        return p_apellido_huesped;
     }
 
-    public void setP_apellido_cliente(String p_apellido_cliente) {
-        if (p_apellido_cliente == null || p_apellido_cliente.isBlank()){
+    public void setP_apellido_huesped(String p_apellido_huesped) {
+        if (p_apellido_huesped == null || p_apellido_huesped.isBlank()){
             throw new IllegalArgumentException("El primer apellido no puede estar vacío");
         }
-        this.p_apellido_cliente = p_apellido_cliente.trim();
+        this.p_apellido_huesped = p_apellido_huesped.trim();
     }
 
-    public String getS_apellido_cliente() {
-        return s_apellido_cliente;
+    public String getS_apellido_huesped() {
+        return s_apellido_huesped;
     }
 
-    public void setS_apellido_cliente(String s_apellido_cliente) {
-        if (s_apellido_cliente == null || s_apellido_cliente.isBlank()){
+    public void setS_apellido_huesped(String s_apellido_huesped) {
+        if (s_apellido_huesped == null || s_apellido_huesped.isBlank()){
             throw new IllegalArgumentException("El segundo apellido no puede estar vacío");
         }
-        this.s_apellido_cliente = s_apellido_cliente.trim();
+        this.s_apellido_huesped = s_apellido_huesped.trim();
     }
 
 
@@ -81,10 +81,10 @@ public class Huesped {
     @Override
     public String toString() {
         return "Huesped{" +
-                "rut_cliente='" + rut_cliente + '\'' +
+                "rut_huesped='" + rut_huesped + '\'' +
                 ", nombre='" + nombre_Cliente + '\'' +
-                ", p_apellido='" + p_apellido_cliente + '\'' +
-                ", s_apellido_cliente='" + s_apellido_cliente + '\'' +
+                ", p_apellido='" + p_apellido_huesped + '\'' +
+                ", s_apellido_huesped='" + s_apellido_huesped + '\'' +
                 ", telefono=" + telefono +
                 '}';
     }

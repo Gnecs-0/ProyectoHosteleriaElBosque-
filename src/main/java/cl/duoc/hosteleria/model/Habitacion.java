@@ -3,7 +3,6 @@ package cl.duoc.hosteleria.model;
 import java.time.LocalDate;
 
 public abstract class Habitacion implements Calculable{
-    protected Huesped huesped;
     protected String codigo_habitacion;
     protected int piso;
     protected int cantidad_personas;
@@ -11,6 +10,7 @@ public abstract class Habitacion implements Calculable{
     protected LocalDate fecha_ingreso;
     protected int cant_noches;
     protected String estado_habitacion;
+    protected Huesped huesped;
 
     public Habitacion() {
     }

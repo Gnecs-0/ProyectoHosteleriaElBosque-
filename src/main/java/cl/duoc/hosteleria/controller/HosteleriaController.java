@@ -43,7 +43,7 @@ public class HosteleriaController {
     @FXML
     private TableColumn<Habitacion, String> tablecolumnRut;
     @FXML
-    private TableColumn<Habitacion, String> tablecolumnNombreCliente;
+    private TableColumn<Habitacion, String> tablecolumnNombreHuesped;
     @FXML
     private TableColumn<Habitacion, String> tablecolumnpApellido;
     @FXML
@@ -139,7 +139,7 @@ public class HosteleriaController {
     @FXML
     private Label labelRutCliente;
     @FXML
-    private TextField textfieldRutCliente;
+    private TextField textfieldRutHuesped;
     @FXML
     private Label labelTitulo;
 
@@ -184,7 +184,7 @@ public class HosteleriaController {
     public void cargarTabla(){
         try {
             tablecolumnRut.setCellValueFactory(new PropertyValueFactory<>("rut_cliente"));
-            tablecolumnNombreCliente.setCellValueFactory(new PropertyValueFactory<>("nombre_cliente"));
+            tablecolumnNombreHuesped.setCellValueFactory(new PropertyValueFactory<>("nombre_cliente"));
             tablecolumnpApellido.setCellValueFactory(new  PropertyValueFactory<>("p_apellido_cliente"));
             tablecolumnsApellido.setCellValueFactory(new PropertyValueFactory<>("s_apellido_cliente"));
             tablecolumnTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
@@ -209,7 +209,7 @@ public class HosteleriaController {
     }
 
     public void limpiarFormulario(){
-        textfieldRutCliente.clear();
+        textfieldRutHuesped.clear();
         textfieldNombre.clear();
         textfieldpApellido.clear();
         textfieldsApellido.clear();
@@ -241,16 +241,16 @@ public class HosteleriaController {
 
     public void registrarHabitacion(){
         try {
-            if (textfieldRutCliente.getText().isBlank() || textfieldNombre.getText().isBlank() || textfieldpApellido.getText().isBlank() || textfieldsApellido.getText().isBlank() ||
+            if (textfieldRutHuesped.getText().isBlank() || textfieldNombre.getText().isBlank() || textfieldpApellido.getText().isBlank() || textfieldsApellido.getText().isBlank() ||
                 textfieldTelefono.getText().isBlank() || textfieldCodigoHabitacion.getText().isBlank() || textfieldPiso.getText().isBlank() || textfieldCantidadPersonas.getText().isBlank() ||
                 textfieldPrecioHabitacion.getText().isBlank() || datepickerFechaIngreso.getValue() == null || textfieldCantidadNoches.getText().isBlank() || comboboxEstadoHabitacion.getValue() == null || comboboxTipoHabitacion.getValue() == null){
                 labelMensaje.setText("Debe completar todos los campos obligatorios");
                 return;
             }
-            String rut_cliente = textfieldRutCliente.getText().trim();
+            String rut_huesped = textfieldRutHuesped.getText().trim();
             String nombre_cliente = textfieldNombre.getText().trim();
-            String p_apellido_cliente = textfieldpApellido.getText().trim();
-            String s_apellido_cliente = textfieldsApellido.getText().trim();
+            String p_apellido_huesped = textfieldpApellido.getText().trim();
+            String s_apellido_huesped = textfieldsApellido.getText().trim();
             int telefono = Integer.parseInt(textfieldTelefono.getText().trim());
             String codigo = textfieldCodigoHabitacion.getText().trim();
             int piso = Integer.parseInt(textfieldPiso.getText().trim());
@@ -261,7 +261,7 @@ public class HosteleriaController {
             String estado_habitacion = comboboxEstadoHabitacion.getValue();
             String tipo_habitacion = comboboxTipoHabitacion.getValue();
 
-            Huesped huesped = new Huesped(rut_cliente, nombre_cliente, p_apellido_cliente, s_apellido_cliente, telefono);
+            Huesped huesped = new Huesped(rut_huesped, nombre_cliente, p_apellido_huesped, s_apellido_huesped, telefono);
 
 
             Habitacion habitacion;
@@ -302,18 +302,18 @@ public class HosteleriaController {
 
     public void modificarHabitacion() {
         try {
-            if (textfieldRutCliente.getText().isBlank() || textfieldNombre.getText().isBlank() || textfieldpApellido.getText().isBlank() || textfieldsApellido.getText().isBlank() ||
+            if (textfieldRutHuesped.getText().isBlank() || textfieldNombre.getText().isBlank() || textfieldpApellido.getText().isBlank() || textfieldsApellido.getText().isBlank() ||
                     textfieldTelefono.getText().isBlank() || textfieldCodigoHabitacion.getText().isBlank() || textfieldPiso.getText().isBlank() || textfieldCantidadPersonas.getText().isBlank() ||
                     textfieldPrecioHabitacion.getText().isBlank() || datepickerFechaIngreso.getValue() == null || textfieldCantidadNoches.getText().isBlank() || comboboxEstadoHabitacion.getValue() == null || comboboxTipoHabitacion.getValue() == null){
                 labelMensaje.setText("Seleccione una habitación y complete los campos");
                 return;
             }
-            String rut_cliente = textfieldRutCliente.getText().trim();
+            String rut_cliente = textfieldRutHuesped.getText().trim();
             String nombre_cliente = textfieldNombre.getText().trim();
             String p_apellido_cliente = textfieldpApellido.getText().trim();
             String s_apellido_cliente = textfieldsApellido.getText().trim();
             int telefono = Integer.parseInt(textfieldTelefono.getText().trim());
-            String codigo_haitacion = textfieldCodigoHabitacion.getText().trim();
+            String codigo_habitacion = textfieldCodigoHabitacion.getText().trim();
             int piso = Integer.parseInt(textfieldPiso.getText().trim());
             int cantidad_personas = Integer.parseInt(textfieldCantidadPersonas.getText().trim());
             double precio_habitacion = Double.parseDouble(textfieldPrecioHabitacion.getText());
@@ -337,7 +337,7 @@ public class HosteleriaController {
                 }
                 int cantidad_camas = Integer.parseInt(textfieldCantidadCamas.getText());
                 String tipo_climatizacion = comboboxTipoClimatizacion.getValue();
-                habitacion = new Estandar(codigo_haitacion, piso, cantidad_personas, precio_habitacion, fecha_ingreso, cantidad_noches, estado_habitacion, cantidad_camas, tipo_climatizacion, huesped);
+                habitacion = new Estandar(codigo_habitacion, piso, cantidad_personas, precio_habitacion, fecha_ingreso, cantidad_noches, estado_habitacion, cantidad_camas, tipo_climatizacion, huesped);
 
             } else if (tipo_habitacion.equalsIgnoreCase("Suite")) {
                 if (textfieldMetrosCuadrados.getText().isBlank()){
@@ -345,13 +345,20 @@ public class HosteleriaController {
                 }
                 double metros_cuadrados = Double.parseDouble(textfieldMetrosCuadrados.getText());
                 boolean esPremium = checkboxPemium.isSelected();
-                habitacion = new Suite(codigo_haitacion, piso, cantidad_personas, precio_habitacion, fecha_ingreso, cantidad_noches, estado_habitacion, metros_cuadrados, esPremium, huesped);
+                habitacion = new Suite(codigo_habitacion, piso, cantidad_personas, precio_habitacion, fecha_ingreso, cantidad_noches, estado_habitacion, metros_cuadrados, esPremium, huesped);
 
             }else {
                 labelMensaje.setText("tipo de habitación invalida");
+                return;
             }
-            return;
-
+            boolean resp = new HabitacionRepository().AgregarHabitacion(habitacion);
+            if (resp) {
+                mostrarMensaje("Habitación Registrada");
+                limpiarFormulario();
+                cargarTabla();
+            }else {
+                mostrarMensaje("Habitacion no registrada");
+            }
         } catch (NumberFormatException e) {
             labelMensaje.setText("Debe ingresar valores numéricos correspondientes");
         }catch (Exception ex){
@@ -373,7 +380,7 @@ public class HosteleriaController {
                 labelMensaje.setText("Código habitación invalido");
                 return;
             }
-            boolean resp;
+            boolean resp
 
 
         } catch (NumberFormatException e) {
@@ -384,7 +391,6 @@ public class HosteleriaController {
         }
 
     }
-
 
     public void buscarHabitacion(ActionEvent actionEvent) {
         try {
