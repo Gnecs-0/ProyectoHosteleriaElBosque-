@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
@@ -9,10 +10,6 @@
    <left>
       <Pane prefHeight="400.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="labelTitulo" layoutX="27.0" layoutY="14.0" prefHeight="59.0" prefWidth="410.0" text="Hostelería el Bosque">
-               <font>
-                  <Font name="System Bold Italic" size="41.0" />
-               </font></Label>
             <TextField fx:id="textfieldRutHuesped" layoutX="162.0" layoutY="136.0" prefWidth="173.0" />
             <Label layoutX="29.0" layoutY="93.0" text="Ingrese datos del cliente: " />
             <Label fx:id="labelRutCliente" layoutX="29.0" layoutY="140.0" text="Rut Cliente:" />
@@ -24,7 +21,7 @@
             <Label fx:id="labelsApellido" layoutX="29.0" layoutY="233.0" text="Segundo Apellido:" />
             <Label fx:id="labelTelefono" layoutX="29.0" layoutY="264.0" text="Teléfono:" />
             <TextField fx:id="textfieldTelefono" layoutX="162.0" layoutY="260.0" prefWidth="173.0" />
-            <Line fx:id="lineLinea" endX="212.0" layoutX="124.0" layoutY="297.0" startX="-99.0" stroke="#3f9724" />
+            <Line fx:id="lineLinea" endX="39.98828125" layoutX="123.0" layoutY="117.0" startX="-95.0" stroke="#3f9724" />
             <Label fx:id="labelCodigoHabitacion" layoutX="29.0" layoutY="314.0" text="Código Habitacion:" />
             <TextField fx:id="textfieldCodigoHabitacion" layoutX="162.0" layoutY="310.0" prefWidth="173.0" />
             <Label fx:id="labelPiso" layoutX="29.0" layoutY="345.0" text="Piso:" />
@@ -79,6 +76,29 @@
             <Label layoutX="359.0" layoutY="140.0" text="Código Habitacion:" />
             <TextField fx:id="textfieldBuscarHabitacion" layoutX="471.0" layoutY="136.0" prefWidth="173.0" />
             <Label fx:id="labelMensaje" layoutX="32.0" layoutY="751.0" prefHeight="17.0" prefWidth="1194.0" textFill="RED" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" height="89.0" layoutY="-1.0" stroke="BLACK" strokeType="INSIDE" width="1927.0">
+               <fill>
+                  <LinearGradient endX="1.0" endY="0.19905213270142186" startX="0.12322274881516593" startY="0.5687203791469194">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color red="0.5759015679359436" green="0.7631579041481018" blue="0.6351994276046753" />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="0.0554337240755558" green="0.46052631735801697" blue="0.06218526512384415" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </fill>
+            </Rectangle>
+            <Label fx:id="labelTitulo" layoutX="21.0" layoutY="14.0" prefHeight="59.0" prefWidth="410.0" text="Hostelería el Bosque">
+               <font>
+                  <Font name="System Bold Italic" size="41.0" />
+               </font></Label>
+            <Line fx:id="lineLinea1" endX="29.130859375" layoutX="442.0" layoutY="117.0" startX="-83.0" stroke="#3f9724" />
          </children>
       </Pane>
    </left>
@@ -95,7 +115,7 @@
    <center>
       <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="ButtonBuscar" layoutX="48.0" layoutY="135.0" mnemonicParsing="false" onAction="#buscarHabitacion" prefHeight="25.0" prefWidth="115.0" style="-fx-background-color: linear-gradient(to right, #228B22, #006400); -fx-background-radius: 12;" text="BuscarHabitacion" textFill="WHITE" />
+            <Button fx:id="ButtonBuscar" layoutX="48.0" layoutY="135.0" mnemonicParsing="false" onAction="#buscarHabitacion" prefHeight="25.0" prefWidth="115.0" style="-fx-background-color: linear-gradient(to right, #228B22, #006400); -fx-background-radius: 12;" text="Buscar Habitacion" textFill="WHITE" />
             <Button fx:id="ButtonListarTodo" layoutX="182.0" layoutY="135.0" mnemonicParsing="false" onAction="#listarTodo" prefHeight="25.0" prefWidth="110.0" style="-fx-background-color: linear-gradient(to right, #228B22, #006400); -fx-background-radius: 12;" text="Listar todo" textFill="WHITE" />
          </children>
       </Pane>
