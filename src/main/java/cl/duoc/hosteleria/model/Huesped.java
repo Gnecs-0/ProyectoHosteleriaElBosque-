@@ -2,7 +2,7 @@ package cl.duoc.hosteleria.model;
 
 public class Huesped {
     private String rut_huesped;
-    private String nombre_Cliente;
+    private String nombre_Huesped;
     private String p_apellido_huesped;
     private String s_apellido_huesped;
     private int telefono;
@@ -12,7 +12,7 @@ public class Huesped {
 
     public Huesped(String rut_cliente, String nombre_Cliente, String p_apellido_cliente, String s_apellido_cliente, int telefono) {
         setRut_huesped(rut_cliente);
-        setNombre_Cliente(nombre_Cliente);
+        setNombre_Huesped(nombre_Cliente);
         setP_apellido_huesped(p_apellido_cliente);
         setS_apellido_huesped(s_apellido_cliente);
         setTelefono(telefono);
@@ -33,15 +33,15 @@ public class Huesped {
         this.rut_huesped = rutLimpio.toUpperCase();
     }
 
-    public String getNombre_Cliente() {
-        return nombre_Cliente;
+    public String getNombre_Huesped() {
+        return nombre_Huesped;
     }
 
-    public void setNombre_Cliente(String nombre_Cliente) {
-        if (nombre_Cliente == null || nombre_Cliente.isBlank()){
+    public void setNombre_Huesped(String nombre_Huesped) {
+        if (nombre_Huesped == null || nombre_Huesped.isBlank()){
             throw new IllegalArgumentException("El nombre no puede estar vacio");
         }
-        this.nombre_Cliente = nombre_Cliente.trim();
+        this.nombre_Huesped = nombre_Huesped.trim();
     }
 
     public String getP_apellido_huesped() {
@@ -82,7 +82,7 @@ public class Huesped {
     public String toString() {
         return "Huesped{" +
                 "rut_huesped='" + rut_huesped + '\'' +
-                ", nombre='" + nombre_Cliente + '\'' +
+                ", nombre='" + nombre_Huesped + '\'' +
                 ", p_apellido='" + p_apellido_huesped + '\'' +
                 ", s_apellido_huesped='" + s_apellido_huesped + '\'' +
                 ", telefono=" + telefono +

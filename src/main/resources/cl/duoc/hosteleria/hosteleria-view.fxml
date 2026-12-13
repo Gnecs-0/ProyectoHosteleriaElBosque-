@@ -78,8 +78,26 @@
             <Label layoutX="359.0" layoutY="93.0" text="Lista de Habitaciones" />
             <Label layoutX="359.0" layoutY="140.0" text="Código Habitacion:" />
             <TextField fx:id="textfieldBuscarHabitacion" layoutX="471.0" layoutY="136.0" prefWidth="173.0" />
-            <Label fx:id="labelMensaje" layoutX="32.0" layoutY="751.0" prefHeight="17.0" prefWidth="44.0" textFill="RED" />
+            <Label fx:id="labelMensaje" layoutX="32.0" layoutY="751.0" prefHeight="17.0" prefWidth="1194.0" textFill="RED" />
          </children>
       </Pane>
    </left>
+   <right>
+      <Pane prefHeight="1000.0" prefWidth="470.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="labelCantidadRegistrados" layoutX="208.0" layoutY="749.0" prefHeight="17.0" prefWidth="220.0" />
+            <Label fx:id="labelSumaTotal" layoutX="208.0" layoutY="766.0" prefHeight="17.0" prefWidth="220.0" />
+            <Label layoutX="80.0" layoutY="749.0" text="Cantidad habitaciones:" />
+            <Label layoutX="137.0" layoutY="766.0" text="Precio total:" />
+         </children>
+      </Pane>
+   </right>
+   <center>
+      <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="ButtonBuscar" layoutX="48.0" layoutY="135.0" mnemonicParsing="false" onAction="#buscarHabitacion" prefHeight="25.0" prefWidth="115.0" style="-fx-background-color: linear-gradient(to right, #228B22, #006400); -fx-background-radius: 12;" text="BuscarHabitacion" textFill="WHITE" />
+            <Button fx:id="ButtonListarTodo" layoutX="182.0" layoutY="135.0" mnemonicParsing="false" onAction="#listarTodo" prefHeight="25.0" prefWidth="110.0" style="-fx-background-color: linear-gradient(to right, #228B22, #006400); -fx-background-radius: 12;" text="Listar todo" textFill="WHITE" />
+         </children>
+      </Pane>
+   </center>
 </BorderPane>

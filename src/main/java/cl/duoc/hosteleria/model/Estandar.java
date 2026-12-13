@@ -34,7 +34,7 @@ public class Estandar extends Habitacion{
         if (tipo_Climatizacion==null ||
             !tipo_Climatizacion.equalsIgnoreCase("ventilador") &&
             !tipo_Climatizacion.equalsIgnoreCase("aire acondicionado") &&
-            !tipo_Climatizacion.equalsIgnoreCase("calefaccion")){
+            !tipo_Climatizacion.equalsIgnoreCase("calefacción") && !tipo_Climatizacion.equalsIgnoreCase("calefaccion")) {
             throw new IllegalArgumentException("El tipo de climatizacion debe ser uno de los siguientes: ventilador, aire acondicionado o calefacción");
         }
         this.tipo_Climatizacion = tipo_Climatizacion;

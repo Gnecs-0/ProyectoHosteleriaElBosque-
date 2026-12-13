@@ -46,13 +46,13 @@ public abstract class Habitacion implements Calculable{
             throw new IllegalArgumentException("El código de habitación no puede ser nulo.");
         }
         String codigoLimpio = codigo_habitacion.trim();
-        if (codigoLimpio.length() != 4) {
-            throw new IllegalArgumentException("El código debe contener 4 caracteres.");
+        if (!codigoLimpio.matches("^[a-zA-Z]\\d{2,3}$")) {
+            throw new IllegalArgumentException("El código debe tener 1 letra seguida de 2 o 3 dígitos (ej: A101 o S12).");
         }
         if (!Character.isLetter(codigoLimpio.charAt(0))) {
             throw new IllegalArgumentException("El primer carácter del código debe ser una letra.");
         }
-        this.codigo_habitacion = codigoLimpio;
+        this.codigo_habitacion = codigoLimpio.toUpperCase();
     }
 
     public int getPiso() {
@@ -95,10 +95,6 @@ public abstract class Habitacion implements Calculable{
     public void setFecha_ingreso(LocalDate fecha_ingreso) {
         if (fecha_ingreso == null) {
             throw new IllegalArgumentException("La fecha de ingreso no puede ser nula.");
-        }
-        //isBefore() evita que el usuario ingrese alguna fecha anterior al dia en que esta.
-        if (fecha_ingreso.isBefore(LocalDate.now())) {
-            throw new IllegalArgumentException("La fecha de ingreso no puede ser anterior a la fecha actual.");
         }
         this.fecha_ingreso = fecha_ingreso;
     }
