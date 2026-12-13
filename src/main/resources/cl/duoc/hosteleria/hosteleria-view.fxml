@@ -29,8 +29,8 @@
             <TextField fx:id="textfieldCodigoHabitacion" layoutX="162.0" layoutY="310.0" prefWidth="173.0" />
             <Label fx:id="labelPiso" layoutX="29.0" layoutY="345.0" text="Piso:" />
             <TextField fx:id="textfieldPiso" layoutX="162.0" layoutY="341.0" prefWidth="173.0" />
-            <Label fx:id="labelCapacidadPersonas" layoutX="29.0" layoutY="376.0" text="Capacidad personas:" />
-            <TextField fx:id="textfieldCapacidadPersonas" layoutX="162.0" layoutY="372.0" prefWidth="173.0" />
+            <Label fx:id="labelCantidadPersonas" layoutX="29.0" layoutY="376.0" text="Cantidad personas:" />
+            <TextField fx:id="textfieldCantidadPersonas" layoutX="162.0" layoutY="372.0" prefWidth="173.0" />
             <Label fx:id="labelPrecioHabitacion" layoutX="29.0" layoutY="407.0" text="Precio habitacion:" />
             <Label fx:id="labelFechaIngreso" layoutX="29.0" layoutY="438.0" text="Fecha de ingreso" />
             <TextField fx:id="textfieldPrecioHabitacion" layoutX="162.0" layoutY="403.0" prefHeight="25.0" prefWidth="173.0" />
@@ -39,7 +39,7 @@
             <Label fx:id="labelEstadoHabitacion" layoutX="29.0" layoutY="500.0" text="Estado habitacion:" />
             <ComboBox fx:id="comboboxEstadoHabitacion" layoutX="161.0" layoutY="496.0" prefWidth="173.0" />
             <DatePicker fx:id="datepickerFechaIngreso" layoutX="162.0" layoutY="434.0" prefHeight="25.0" prefWidth="173.0" />
-            <Label fx:id="labelEstadoHabitacion1" layoutX="29.0" layoutY="531.0" text="Tipo de habitacion:" />
+            <Label fx:id="labelTipoHabitacion" layoutX="29.0" layoutY="531.0" text="Tipo de habitacion:" />
             <ComboBox fx:id="comboboxTipoHabitacion" layoutX="161.0" layoutY="527.0" prefWidth="173.0" />
             <Line fx:id="lineLinea2" endX="212.0" layoutX="124.0" layoutY="562.0" startX="-99.0" stroke="#3f9724" />
             <Label fx:id="labelCantidadCamas" disable="true" layoutX="29.0" layoutY="577.0" text="Cantidad camas:" />
@@ -47,9 +47,9 @@
             <ComboBox fx:id="comboboxTipoClimatizacion" disable="true" layoutX="161.0" layoutY="604.0" prefWidth="173.0" />
             <Label fx:id="labelTipoClimatizacion" disable="true" layoutX="29.0" layoutY="608.0" text="Tipo climatizacion:" />
             <Line fx:id="lineLinea11" endX="212.0" layoutX="124.0" layoutY="641.0" startX="-99.0" stroke="#3f9724" />
-            <Label fx:id="labelCantidadCamas1" disable="true" layoutX="29.0" layoutY="656.0" text="Metros cuadrados:" />
+            <Label fx:id="labelMetrosCuadrados" disable="true" layoutX="29.0" layoutY="656.0" text="Metros cuadrados:" />
             <Label fx:id="labelEquipamientoPremium" disable="true" layoutX="29.0" layoutY="686.0" text="Equipamiento premium" />
-            <TextField fx:id="textfieldCantidadCamas1" disable="true" layoutX="162.0" layoutY="652.0" prefWidth="173.0" />
+            <TextField fx:id="textfieldMetrosCuadrados" disable="true" layoutX="162.0" layoutY="652.0" prefWidth="173.0" />
             <CheckBox fx:id="checkboxPemium" disable="true" layoutX="161.0" layoutY="686.0" mnemonicParsing="false" text="Si" />
             <TableView layoutX="359.0" layoutY="167.0" prefHeight="572.0" prefWidth="1530.0" style="-fx-background-radius: 12;">
               <columns>
@@ -75,10 +75,10 @@
             <Button fx:id="buttonRegistrar" layoutX="28.0" layoutY="714.0" mnemonicParsing="false" onAction="#registrarHabitacion" prefHeight="25.0" prefWidth="90.0" style="-fx-background-color: linear-gradient(to right, #228B22, #006400); -fx-background-radius: 12;" text="Registrar" textFill="WHITE" />
             <Button fx:id="buttonEliminar" layoutX="136.0" layoutY="714.0" mnemonicParsing="false" onAction="#eliminarHabitacion" prefHeight="25.0" prefWidth="90.0" style="-fx-background-color: linear-gradient(to right, #228B22, #006400); -fx-background-radius: 12;" text="Eliminar" textFill="WHITE" />
             <Button fx:id="ButtonModificar" layoutX="244.0" layoutY="714.0" mnemonicParsing="false" onAction="#modificarHabitacion" prefHeight="25.0" prefWidth="90.0" style="-fx-background-color: linear-gradient(to right, #228B22, #006400); -fx-background-radius: 12;" text="Modificar" textFill="WHITE" />
-            <Button layoutX="411.0" layoutY="774.0" mnemonicParsing="false" text="Button" />
             <Label layoutX="359.0" layoutY="93.0" text="Lista de Habitaciones" />
             <Label layoutX="359.0" layoutY="140.0" text="Código Habitacion:" />
             <TextField fx:id="textfieldBuscarHabitacion" layoutX="471.0" layoutY="136.0" prefWidth="173.0" />
+            <Label fx:id="labelMensaje" layoutX="32.0" layoutY="751.0" prefHeight="17.0" prefWidth="44.0" textFill="RED" />
          </children>
       </Pane>
    </left>

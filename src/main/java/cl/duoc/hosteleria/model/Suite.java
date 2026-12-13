@@ -9,8 +9,8 @@ public class Suite extends  Habitacion{
     public Suite() {
     }
 
-    public Suite(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, String estado_habitacion, double metros_cuadrados, boolean esPremium) {
-        super(codigo_habitacion, piso, capacidad_personas, precio_habitacion, fecha_ingreso, cant_noches, estado_habitacion);
+    public Suite(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, String estado_habitacion, double metros_cuadrados, boolean esPremium, Huesped huesped) {
+        super(codigo_habitacion, piso, capacidad_personas, precio_habitacion, fecha_ingreso, cant_noches, estado_habitacion, huesped);
         setMetros_cuadrados(metros_cuadrados);
         setEsPremium(esPremium);
     }

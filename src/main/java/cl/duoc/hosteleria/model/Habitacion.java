@@ -3,9 +3,10 @@ package cl.duoc.hosteleria.model;
 import java.time.LocalDate;
 
 public abstract class Habitacion implements Calculable{
+    protected Huesped huesped;
     protected String codigo_habitacion;
     protected int piso;
-    protected int capacidad_personas;
+    protected int cantidad_personas;
     protected double precio_habitacion;
     protected LocalDate fecha_ingreso;
     protected int cant_noches;
@@ -14,14 +15,26 @@ public abstract class Habitacion implements Calculable{
     public Habitacion() {
     }
 
-    public Habitacion(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, String estado_habitacion) {
+    public Habitacion(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, String estado_habitacion, Huesped huesped) {
+        setHuesped(huesped);
         setCodigo_habitacion(codigo_habitacion);
         setPiso(piso);
-        setCapacidad_personas(capacidad_personas);
+        setCantidad_personas(capacidad_personas);
         setPrecio_habitacion(precio_habitacion);
         setFecha_ingreso(fecha_ingreso);
         setCant_noches(cant_noches);
         setEstado_habitacion(estado_habitacion);
+    }
+
+    public Huesped getHuesped() {
+        return huesped;
+    }
+
+    public void setHuesped(Huesped huesped) {
+        if (huesped == null) {
+            throw new IllegalArgumentException("La habitación debe tener un huésped asignado.");
+        }
+        this.huesped = huesped;
     }
 
     public String getCodigo_habitacion() {
@@ -53,15 +66,15 @@ public abstract class Habitacion implements Calculable{
         this.piso = piso;
     }
 
-    public int getCapacidad_personas() {
-        return capacidad_personas;
+    public int getCantidad_personas() {
+        return cantidad_personas;
     }
 
-    public void setCapacidad_personas(int capacidad_personas) {
-        if (capacidad_personas < 1 || capacidad_personas > 8) {
+    public void setCantidad_personas(int cantidad_personas) {
+        if (cantidad_personas < 1 || cantidad_personas > 8) {
             throw new IllegalArgumentException("La cantidad de personas ingresada debe estar entre 1 y 8.");
         }
-        this.capacidad_personas = capacidad_personas;
+        this.cantidad_personas = cantidad_personas;
     }
 
     public double getPrecio_habitacion() {
@@ -116,6 +129,7 @@ public abstract class Habitacion implements Calculable{
         this.estado_habitacion = estado_habitacion;
     }
 
+
     public abstract double calcularPrecioFinal();
 
     @Override
@@ -123,11 +137,12 @@ public abstract class Habitacion implements Calculable{
         return "Habitacion{" +
                 "codigo_habitacion='" + codigo_habitacion + '\'' +
                 ", piso=" + piso +
-                ", capacidad_personas=" + capacidad_personas +
+                ", cantidad_personas=" + cantidad_personas +
                 ", precio_habitacion=" + precio_habitacion +
                 ", fecha_ingreso=" + fecha_ingreso +
                 ", cant_noches=" + cant_noches +
                 ", estado_habitacion=" + estado_habitacion +
+                ", huesped=" + huesped +
                 '}';
     }
 }

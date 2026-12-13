@@ -9,8 +9,8 @@ public class Estandar extends Habitacion{
     public Estandar() {
     }
 
-    public Estandar(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, String estado_habitacion, int cantidad_camas, String tipo_Climatizacion) {
-        super(codigo_habitacion, piso, capacidad_personas, precio_habitacion, fecha_ingreso, cant_noches, estado_habitacion);
+    public Estandar(String codigo_habitacion, int piso, int capacidad_personas, double precio_habitacion, LocalDate fecha_ingreso, int cant_noches, String estado_habitacion, int cantidad_camas, String tipo_Climatizacion, Huesped huesped) {
+        super(codigo_habitacion, piso, capacidad_personas, precio_habitacion, fecha_ingreso, cant_noches, estado_habitacion, huesped);
         setCantidad_camas(cantidad_camas);
         setTipo_Climatizacion(tipo_Climatizacion);
     }
