@@ -351,7 +351,7 @@ public class HosteleriaController {
                 labelMensaje.setText("tipo de habitación invalida");
                 return;
             }
-            boolean resp = new HabitacionRepository().AgregarHabitacion(habitacion);
+            boolean resp = new HabitacionRepository().agregarHabitacion(habitacion);
             if (resp) {
                 mostrarMensaje("Habitación Registrada");
                 limpiarFormulario();
